@@ -6,7 +6,7 @@ const Footer = () => {
   return (
     <>
     <div className="py-20 bg-[#ffff]">
-      <div className="max-w-mContainer m-auto">
+      <div className="max-w-screen-2xl mx-auto">
         <footer className="footer sm:footer-horizontal bg-base-200 text-base-content p-10">
   <nav>
     <h6 className="footer-title">MENU</h6>

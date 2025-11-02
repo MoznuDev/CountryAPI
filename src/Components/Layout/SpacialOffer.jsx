@@ -10,7 +10,7 @@ const SpacialOffer = () => {
   return (
     <>
     <div className="py-20 bg-white">
-  <div className="max-w-mContainer  mx-auto px-4">
+  <div className="max-w-screen-2xl  mx-auto px-4">
     <h2 className="text-2xl font-bold lg:text-left text-center mb-6">
       Special Offers
     </h2>

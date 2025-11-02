@@ -23,7 +23,7 @@ const Banner = () => {
         <div>
           <Link to="https://www.creativeitinstitute.com/" target="_blank">
             <div className="bg-[url('/Banner.png')] bg-cover bg-center bg-no-repeat 
-              h-[200px] sm:h-[300px] md:h-[400px] lg:h-[600px] xl:h-[700px]">
+             h-[200px] sm:h-[300px] md:h-[400px] lg:h-[600px] xl:h-[700px] ">
             </div>
           </Link>
         </div>

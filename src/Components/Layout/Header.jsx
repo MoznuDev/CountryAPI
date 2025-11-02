@@ -1,118 +1,90 @@
-import React from "react";
-import Container from "./../Container";
-import { Link } from "react-router-dom";
-import Image from "../Image";
-import oribe from "../../assets/oribe.png";
-import Flex from "../Flex";
-import Icon from "../Icon";
-import { FaSearch } from "react-icons/fa";
-import { FaUser, FaCaretDown,FaCartArrowDown } from "react-icons/fa";
+import React, { useState, useEffect, useContext } from 'react';
+import { NavLink } from 'react-router-dom';
+import { FaBars, FaTimes, FaShoppingBag } from 'react-icons/fa';
+import { CartContext } from '../../context/CartContext.jsx';
 
-const Header = () => {
+const navItems = [
+  { path: '/', label: 'Home' },
+  { path: '/shop', label: 'Shop' },
+  { path: '/about', label: 'About' },
+  { path: '/contract', label: 'Contract' },
+];
+
+const NavItems = ({ toggleMenu }) => (
+  <ul className="flex flex-col md:flex-row items-center md:space-x-8 gap-8 text-black">
+    { navItems.map((item, index) => (
+      <li key={index} onClick={toggleMenu}>
+        <NavLink
+          to={item.path}
+          className={({ isActive }) =>
+            isActive ? 'text-primary font-bold' : 'hover:text-primary'
+          }
+        >
+          {item.label}
+        </NavLink>
+      </li>
+    ))}
+  </ul>
+);
+
+const Navbar = () => {
+  const { cartCount } = useContext(CartContext);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const toggleMenu = () => setIsMenuOpen(prev => !prev);
+
   return (
-    <>
-      <Container>
-        <div className="">
-          <div className="navbar bg-base-100">
-            <div className="navbar-start">
-              <div className="dropdown">
-                <div
-                  tabIndex={0}
-                  role="button"
-                  className="btn btn-ghost lg:hidden"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-5 w-5"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    {" "}
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M4 6h16M4 12h8m-8 6h16"
-                    />{" "}
-                  </svg>
-                </div>
-                <ul
-                  tabIndex={0}
-                  className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
-                >
-                  <Link to="/">
-                  <li className="text-[14px] hover:font-bold px-6">Home</li>
-                </Link>
-                <Link to="/shop">
-                  <li className="text-[14px] hover:font-bold px-6">Shop</li>
-                </Link>
-                <Link to="/about">
-                  <li className="text-[14px] hover:font-bold px-6">About</li>
-                </Link>
-                <Link to="/contract">
-                  <li className="text-[14px] hover:font-bold px-6">Contract</li>
-                </Link>
-                <Link to="/journal">
-                  <li className="text-[14px] hover:font-bold px-6">Journal</li>
-                </Link>
-                </ul>
-              </div>
-              <Image imgSrc={oribe} />
-            </div>
-            <div className="navbar-center hidden lg:flex">
-              <ul className="menu menu-horizontal px-1">
-                <Link to="/">
-                  <li className="text-[14px] hover:font-bold px-6">Home</li>
-                </Link>
-                <Link to="/shop">
-                  <li className="text-[14px] hover:font-bold px-6">Shop</li>
-                </Link>
-                <Link to="/about">
-                  <li className="text-[14px] hover:font-bold px-6">About</li>
-                </Link>
-                <Link to="/contract">
-                  <li className="text-[14px] hover:font-bold px-6">Contract</li>
-                </Link>
-                <Link to="/journal">
-                  <li className="text-[14px] hover:font-bold px-6">Journal</li>
-                </Link>
-              </ul>
-            </div>
-          </div>
+    <header
+      className={`fixed top-0 left-0 w-full z-50 transition duration-300 ease-in-out ${
+        isScrolled ? 'bg-white shadow-md text-black' : 'bg-transparent text-white'
+      }`}
+    >
+      <nav className="max-w-screen-2xl container mx-auto py-6 px-4 flex justify-between items-center">
+        {/* Logo */}
+        <NavLink to="/" className="font-bold text-xl text-black">
+          Oribe
+        </NavLink>
+
+        {/* Mobile Toggle */}
+        <div className="md:hidden text-2xl cursor-pointer transition z-50" onClick={toggleMenu}>
+          {isMenuOpen ? (
+            <FaTimes className={`${isScrolled ? 'text-black' : 'text-white'}`} />
+          ) : (
+            <FaBars className={`${isScrolled ? 'text-black' : 'text-white'}`} />
+          )}
         </div>
-      </Container>
-      <div className="py-7 bg-hoverC">
-  <Container>
-    <Flex className="flex-wrap items-center justify-between gap-5">
-      {/* Category */}
-      <div className="flex items-center gap-x-3 w-full sm:w-auto justify-center sm:justify-start">
-        <Icon />
-        <h2 className="text-[16px] font-medium">Shop by Category</h2>
-      </div>
 
-      {/* Search */}
-      <div className="relative w-full sm:flex-1">
-        <input
-          type="text"
-          placeholder="Search Products"
-          className="p-3 w-full rounded-lg border border-gray-200"
-        />
-        <FaSearch className="absolute top-1/2 right-4 -translate-y-1/2 text-gray-500" />
-      </div>
+        {/* Desktop Menu */}
+        <div className="hidden md:flex">
+          <NavItems />
+        </div>
 
-      {/* Icons */}
-      <div className="flex items-center gap-3 w-full sm:w-auto justify-center sm:justify-end text-xl">
-        <FaUser />
-        <FaCaretDown />
-        <FaCartArrowDown />
-      </div>
-    </Flex>
-  </Container>
-</div>
+        {/* Mobile Menu */}
+        <div
+          className={`fixed top-0 left-0 w-full h-screen bg-black bg-opacity-80 flex flex-col items-center justify-center space-y-8 text-white transition-transform transform ${
+            isMenuOpen ? ' translate-x-0' : '-translate-x-full'
+          } md:hidden`}
+        >
+          <NavItems toggleMenu={toggleMenu} />
+        </div>
 
-    </>
+        {/* Cart */}
+        <div className="hidden md:block relative cursor-pointer">
+          <FaShoppingBag className="text-xl" />
+          <sup className="absolute top-0 -right-3 bg-primary text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">
+            {cartCount}
+          </sup>
+        </div>
+      </nav>
+    </header>
   );
 };
 
-export default Header;
+export default Navbar;

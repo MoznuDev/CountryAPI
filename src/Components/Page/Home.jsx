@@ -5,6 +5,7 @@ import Selse from '../Layout/Selse'
 import Time from '../Layout/Time'
 import BestSaler from '../Layout/BestSaler'
 import SpacialOffer from '../Layout/SpacialOffer'
+import NewArrivel from '../Layout/NewArrivel'
 
 const Home = () => {
   return (
@@ -12,6 +13,7 @@ const Home = () => {
    <Banner/>
    <Info/>
    <Selse/>
+   <NewArrivel/>
    <BestSaler/>
    <Time/>
    <SpacialOffer/>

@@ -10,7 +10,7 @@ const BestSaler = () => {
   return (
     <>
       <div className="py-20 bg-white">
-        <div className="max-w-mContainer mx-auto px-4">
+        <div className="max-w-screen-2xl mx-auto px-4">
           <h2 className="text-3xl font-bold text-center lg:text-left mb-10">
             Our BestSellers
           </h2>

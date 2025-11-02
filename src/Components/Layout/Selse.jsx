@@ -11,7 +11,7 @@ const Selse = () => {
   return (
     <>
       <div className="py-20">
-        <Container>
+        <div className='max-w-screen-2xl mx-auto'>
           <Flex className="flex flex-col md:flex-row gap-4">
             {/* Left Ad */}
             <div className="w-full md:w-1/2">
@@ -30,7 +30,7 @@ const Selse = () => {
               </Link>
             </div>
           </Flex>
-        </Container>
+        </div>
       </div>
     </>
   )
